@@ -30,6 +30,8 @@ public class MainActivity extends Activity {
         sv.addView(l);
         TextView t = new TextView(this); t.setText("OTOSAN ICHI · Aviso de Yape"); t.setTextSize(22); t.setTextColor(Color.rgb(116, 34, 132)); l.addView(t);
         estado = new TextView(this); estado.setTextSize(16); estado.setPadding(0, 16, 0, 16); l.addView(estado);
+        TextView idt = new TextView(this); idt.setText("ID de este celular (regístralo en YAPE_EQUIPOS):\n" + Envio.equipo(this));
+        idt.setTextSize(17); idt.setTextColor(Color.BLACK); idt.setTextIsSelectable(true); idt.setPadding(0, 0, 0, 12); l.addView(idt);
         url = campo(l, "URL de la función (Supabase)", "url", "https://robaqcezjbshqszxxqws.supabase.co/functions/v1/aviso-yape");
         apikey = campo(l, "Clave pública de Supabase (sb_publishable_…)", "apikey", "");
         token = campo(l, "Token secreto (el mismo que YAPE_TOKEN)", "token", "");

@@ -1,0 +1,17 @@
+OTOSAN ICHI · App "Otosan Yape Aviso" (Android 5 o superior)
+
+Qué hace: escucha las notificaciones de la app Yape en el celular de caja y envía cada pago
+(monto, nombre y texto) al POS por internet, al instante.
+
+CÓMO CONSEGUIR EL APK (elige uno):
+ A) Android Studio: Archivo → Abrir → esta carpeta → Build → Build APK(s). El APK queda en app/build/outputs/apk/debug/.
+ B) GitHub (sin instalar nada): crea un repositorio, sube esta carpeta tal cual y entra a la pestaña Actions →
+    "Construir APK" → al terminar descarga "OtosanYapeAviso-apk".
+
+EN EL CELULAR:
+ 1. Instala el APK (permite "instalar apps de origen desconocido").
+ 2. Abre la app → escribe la clave pública de Supabase y el token secreto → GUARDAR.
+ 3. "DAR PERMISO DE NOTIFICACIONES" → activa "Otosan Yape Aviso".
+ 4. "NO CERRAR POR BATERÍA" → Permitir.
+ 5. "ENVIAR PRUEBA": en el POS debe sonar "Se yapeó 0.10 soles por PRUEBA Otosan".
+ Deja el celular enchufado, con WiFi y con Yape abierto en segundo plano.

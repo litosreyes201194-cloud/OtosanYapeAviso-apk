@@ -3,6 +3,7 @@ package pe.otosan.yapeaviso;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.provider.Settings;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -26,6 +27,12 @@ public class Envio {
         return false;
     }
 
+    /** ID único de este celular (Android ID). La función solo acepta los celulares registrados en YAPE_EQUIPOS. */
+    static String equipo(Context c) {
+        String id = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ANDROID_ID);
+        return id == null ? "" : id;
+    }
+
     static void log(Context c, String msg) {
         String h = new SimpleDateFormat("dd/MM HH:mm:ss", Locale.US).format(new Date());
         String prev = p(c).getString("log", "");
@@ -38,7 +45,7 @@ public class Envio {
         try {
             JSONObject o = new JSONObject();
             o.put("paquete", pkg); o.put("titulo", titulo); o.put("texto", texto);
-            o.put("dispositivo", Build.MODEL); o.put("ts", System.currentTimeMillis());
+            o.put("dispositivo", Build.MODEL); o.put("equipo", equipo(c)); o.put("ts", System.currentTimeMillis());
             encolar(c, o);
         } catch (Exception e) { log(c, "Error: " + e.getMessage()); }
         vaciarCola(c);
@@ -60,6 +67,8 @@ public class Envio {
                         JSONObject o = a.getJSONObject(i);
                         int code = post(c, o);
                         if (code >= 200 && code < 300) log(c, "✓ Enviado: " + o.optString("texto"));
+                        else if (code == 403) log(c, "⛔ RECHAZADO: este celular no está autorizado (ID " + equipo(c) + "). No se envió: " + o.optString("texto"));
+                        else if (code == 401) log(c, "⛔ RECHAZADO: token incorrecto. No se envió: " + o.optString("texto"));
                         else { quedan.put(o); log(c, "✗ HTTP " + code + " (se reintentará): " + o.optString("texto")); }
                     }
                     p(c).edit().putString("cola", quedan.toString()).apply();
